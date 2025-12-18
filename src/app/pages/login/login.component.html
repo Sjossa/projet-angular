@@ -1,0 +1,6 @@
+<form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+  <label for="username">Nom d'utilisateur</label>
+  <input type="text" name="username" id="username" formControlName="username">
+
+  <button type="submit">valider</button>
+</form>

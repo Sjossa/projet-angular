@@ -1,0 +1,36 @@
+@mixin flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+@mixin flex-row {
+  display: flex;
+  flex-direction: row;
+}
+
+ .navbarre {
+    background-color: black;
+    color: rgb(243, 245, 247);
+    font-family: 'Exo 2', sans-serif;
+    font-weight: 100;
+    font-style: italic;
+    font-size: 2vw;
+    box-shadow: 0 0 0 2px white, 0.3em 0.3em 1em rgba(248, 244, 244, 0.6);
+
+    ul {
+      @include flex-row();
+      align-items: center;
+      gap: 40px;
+
+      li {
+        font-size: 3.4vw;
+        list-style: none;
+        font-weight: 500;
+      }
+
+      li:hover {
+        color: red;
+        transform: scale(1.3);
+      }
+    }
+  }
