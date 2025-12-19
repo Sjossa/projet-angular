@@ -1,7 +1,9 @@
+
 import { Component, inject, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ApiService } from '../../services/api.service';
 import { Router } from '@angular/router';
+import { ApiService } from '../../services/api.service';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-login',
@@ -11,34 +13,31 @@ import { Router } from '@angular/router';
   styleUrls: ['./login.component.scss']
 })
 export class LoginComponent implements OnInit {
+
   loginForm!: FormGroup;
 
   private fb = inject(FormBuilder);
   private api = inject(ApiService);
+  private auth = inject(AuthService);
   private router = inject(Router);
-
 
   ngOnInit(): void {
     this.loginForm = this.fb.group({
-      username: ['', Validators.required],
+      username: ['', Validators.required]
     });
   }
 
   onSubmit(): void {
-    if (this.loginForm.valid) {
-      const { username} = this.loginForm.value;
+    if (this.loginForm.invalid) return;
 
-      this.api.login(username).subscribe({
-        next: (response) => {
-          localStorage.setItem('token', response.token);
-          console.log('Connexion réussie !');
-          this.router.navigate(['HOMES']);
+    const { username } = this.loginForm.value;
 
-        },
-        error: (err) => console.error('Échec de la connexion', err)
-      });
-    } else {
-      console.warn('Formulaire invalide');
-    }
+    this.api.login(username).subscribe({
+      next: (res) => {
+        this.auth.setToken(res.token);
+        this.router.navigate(['/homes']);
+      },
+      error: () => console.error('Connexion refusée')
+    });
   }
 }
