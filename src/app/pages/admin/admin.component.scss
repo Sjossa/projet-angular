@@ -44,10 +44,11 @@ tbody tr {
 tbody tr:hover {
   background: #f0f2ff;
 }
-td[routerLink] {
+.link {
   cursor: pointer;
   color: var(--primary);
   font-weight: 500;
+  border: #2c2c2c solid ;
 }
 
 td[routerLink]:hover {

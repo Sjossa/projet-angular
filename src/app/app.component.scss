@@ -17,10 +17,16 @@
 
 
 main {
-    position: relative;
-    flex: 1;
-    color: aliceblue;
-    background-color: red;
+  @include flex-column;
+  flex: 1;
+  position: relative;
+  padding: 2rem;
+  background-color: #ffffff; // fond blanc doux
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); // léger relief
+  border-radius: 8px;
+  max-width: 1200px;
+  margin: 1rem auto;
+  color: #2c3e50;
 }
 
 

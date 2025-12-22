@@ -41,9 +41,21 @@ export class ApiService {
       .pipe(map((res) => res.users));
   }
 
-  getpProduit(): Observable<any[]> {
+  getSingleUser(id: number): Observable<any> {
+    return this.http.get<any>(`https://dummyjson.com/users/${id}`);
+  }
+
+  getSinglePost(id: number): Observable<any> {
+    return this.http.get<any>(`https://dummyjson.com/posts/${id}`);
+  }
+
+  getProduit(): Observable<any> {
     return this.http
       .get<any>('https://dummyjson.com/products')
       .pipe(map((res) => res.products));
+  }
+
+  getComment(id : number): Observable<any>{
+    return this.http.get<any>(`https://dummyjson.com/posts/${id}/comments`)
   }
 }

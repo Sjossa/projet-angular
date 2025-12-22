@@ -35,7 +35,7 @@ ngOnInit(): void {
       error: (err) => console.error(err),
     })
 
-    this.api.getpProduit().subscribe({
+    this.api.getProduit().subscribe({
         next : (products) =>{
             this.products = products.filter((products : any) => products.id);
         }, error: (err) => console.error(err),
