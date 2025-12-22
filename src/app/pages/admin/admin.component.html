@@ -73,30 +73,39 @@
 
 <mat-tab label="Produits en vente">
   <table>
-    <thead>
+  <thead>
+    <tr>
+      <th>Title</th>
+      <th>Description</th>
+      <th>Category</th>
+      <th>Price</th>
+      <th>Stock</th>
+      <th>Tags</th>
+      <th>Fiche produit</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (product of products; track product.id) {
       <tr>
-        <th>Title</th>
-        <th>Description</th>
-        <th>Category</th>
-        <th>Price</th>
-        <th>Stock</th>
-        <th>Tag</th>
-      </tr>
-    </thead>
+        <td>{{ product.title }}</td>
+        <td>{{ product.description }}</td>
+        <td>{{ product.category }}</td>
+        <td>{{ product.price }}</td>
+        <td>{{ product.stock }}</td>
+        <td>{{ product.tags.join(', ') }}</td>
+        <td class="link" [routerLink]="['/info', product.id]" [queryParams]="{view:'product'}">Fiche complète</td>
+        <td>
+          <button (click)="editProduct(product)">Modifier</button>
+          <button (click)="deleteProduct(product.id)">Supprimer</button>
+          <button (click)="addProduct()">Ajouter un produit</button>
 
-    <tbody>
-      @for (product of products; track product.id) {
-        <tr>
-          <td>{{ product.title }}</td>
-          <td>{{ product.description }}</td>
-          <td>{{ product.category }}</td>
-          <td>{{ product.price }}</td>
-          <td>{{ product.stock }}</td>
-          <td>{{ product.tags }}</td>
-        </tr>
-      }
-    </tbody>
-  </table>
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>
+
 </mat-tab>
 
 </mat-tab-group>

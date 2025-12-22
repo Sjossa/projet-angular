@@ -1,0 +1,41 @@
+<div class="admin-product-container">
+  <h2>{{ product.title }}</h2>
+  <div class="product-header">
+    <img [src]="product.thumbnail" [alt]="product.title" class="product-image" />
+    <div class="product-summary">
+      <p class="category">{{ product.category | uppercase }}</p>
+      <p class="price">{{ product.price }} € <span class="discount">-{{ product.discountPercentage }}%</span></p>
+      <p class="rating">⭐ {{ product.rating }}/5</p>
+      <p class="stock" [class.low]="product.stock < 10">Stock : {{ product.stock }}</p>
+    </div>
+  </div>
+
+  <section class="product-section">
+    <h4>Description</h4>
+    <p>{{ product.description }}</p>
+  </section>
+
+  <section class="product-section">
+    <h4>Tags</h4>
+    <div class="tags">
+      @for (tag of product.tags; track tag) {
+        <span class="tag">{{ tag }}</span>
+      }
+    </div>
+  </section>
+
+  <section class="product-section">
+    <h4>Avis clients</h4>
+    @if (product.reviews.length === 0) {
+      <p>Aucun avis pour ce produit.</p>
+    } @else {
+      @for (review of product.reviews; track review.date) {
+        <div class="review-card">
+          <p class="review-rating">⭐ {{ review.rating }}/5</p>
+          <p>{{ review.comment }}</p>
+          <p class="review-author">— {{ review.reviewerName }}</p>
+        </div>
+      }
+    }
+  </section>
+</div>

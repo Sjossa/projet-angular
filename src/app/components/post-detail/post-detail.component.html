@@ -1,0 +1,17 @@
+<div class="admin-user-container">
+  <h2>Post de {{ user.firstName }} {{ user.lastName }}</h2>
+  <h3>{{ post.title }}</h3>
+  <p>{{ post.body }}</p>
+  <p><strong>Tags:</strong> {{ post.tags?.join(', ') }}</p>
+  <p><strong>Réactions:</strong> {{ post.reactions.likes }} likes | {{ post.reactions.dislikes }} dislikes | <strong>Vues:</strong> {{ post.views }}</p>
+
+  <div class="comments-section">
+    <h4>Commentaires</h4>
+    @for (comment of comments; track comment.id) {
+      <div class="comment-card">
+        <p>{{ comment.body }}</p>
+        <p><em>Par: {{ comment.user.fullName }} ({{ comment.user.username }})</em></p>
+      </div>
+    }
+  </div>
+</div>

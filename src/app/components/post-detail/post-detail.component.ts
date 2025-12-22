@@ -1,0 +1,15 @@
+import { Component, Input } from '@angular/core';
+import { CommonModule } from '@angular/common';
+
+@Component({
+  selector: 'app-post-detail',
+  templateUrl: './post-detail.component.html',
+  styleUrls: ['./post-detail.component.scss'],
+  standalone: true,
+  imports: [CommonModule],
+})
+export class PostDetailComponent {
+  @Input() post!: any;
+  @Input() comments!: any[];
+  @Input() user!: any;
+}

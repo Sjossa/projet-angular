@@ -1,0 +1,22 @@
+<h2>Modifier le produit</h2>
+<form [formGroup]="productForm" (ngSubmit)="save()">
+  <label>Title</label>
+  <input formControlName="title" />
+
+  <label>Description</label>
+  <textarea formControlName="description"></textarea>
+
+  <label>Prix (€)</label>
+  <input type="number" formControlName="price" />
+
+  <label>Stock</label>
+  <input type="number" formControlName="stock" />
+
+  <label>Catégorie</label>
+  <input formControlName="category" />
+
+  <label>Tags (séparés par des virgules)</label>
+  <input formControlName="tags" />
+
+  <button type="submit" [disabled]="productForm.invalid">Enregistrer</button>
+</form>
