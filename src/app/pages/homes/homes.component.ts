@@ -1,5 +1,6 @@
 // homes.component.ts
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { ApiService } from '../../services/api.service';
 import { AuthService } from '../../services/auth.service';
 
@@ -7,28 +8,33 @@ import { AuthService } from '../../services/auth.service';
   selector: 'app-homes',
   standalone: true,
   templateUrl: './homes.component.html',
-  styleUrl: './homes.component.scss'
+  styleUrl: './homes.component.scss',
 })
 export class HomesComponent implements OnInit {
-
   posts: any[] = [];
-  private api = inject(ApiService);
-  private auth = inject(AuthService);
 
+  constructor(
+    private api: ApiService,
+    private auth: AuthService,
+    private router: Router
+  ) {}
 
-ngOnInit(): void {
-  const userId = this.auth.getUserId();
-  if (!userId) {
-    console.error('Utilisateur non connecté');
-    return;
+  ngOnInit(): void {
+    const userId = this.auth.getUserId();
+    if (!userId) {
+      console.error('Utilisateur non connecté');
+      this.router.navigate(['']);
+
+      return;
+    }
+
+    this.api.getPosts().subscribe({
+      next: (posts) => {
+        this.posts = posts.filter((post: any) => post.userId);
+      },
+      error: (err) => console.error(err),
+    });
+
+    
   }
-
-  this.api.getPosts().subscribe({
-    next: data => {
-      this.posts = data.filter(post => post.userId === userId);
-    },
-    error: err => console.error(err)
-  });
-}
-
 }

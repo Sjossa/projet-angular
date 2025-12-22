@@ -1,39 +1,49 @@
-// api.service.ts
-import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
 import { map, Observable } from 'rxjs';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class ApiService {
   private http = inject(HttpClient);
 
   login(username: string): Observable<{ token: string }> {
-    return this.http
-      .get<any[]>('https://jsonplaceholder.typicode.com/users')
-      .pipe(
-        map(users => {
-          const user = users.find(u => u.username === username);
+    return this.http.get<any>('https://dummyjson.com/users').pipe(
+      map((res) => {
+        const user = res.users.find((u: any) => u.username === username);
 
-          if (!user) {
-            throw new Error('Utilisateur inconnu');
-          }
+        if (!user) {
+          throw new Error('Utilisateur inconnu');
+        }
 
-          const token = btoa(JSON.stringify({
+        const token = btoa(
+          JSON.stringify({
             sub: user.id,
-            exp: Date.now() + 60 * 60 * 1000
-          }));
+            exp: Date.now() + 60 * 60 * 1000,
+          })
+        );
 
-          return { token ,user};
-        })
-      );
+        return { token, user };
+      })
+    );
   }
 
+  getPosts() {
+    return this.http
+      .get<any>('https://dummyjson.com/posts')
+      .pipe(map((res) => res.posts));
+  }
 
-  getPosts(): Observable<any[]> {
-    return this.http.get<any[]>(
-      'https://jsonplaceholder.typicode.com/posts'
-    );
+  getUser(): Observable<any[]> {
+    return this.http
+      .get<any>('https://dummyjson.com/users')
+      .pipe(map((res) => res.users));
+  }
+
+  getpProduit(): Observable<any[]> {
+    return this.http
+      .get<any>('https://dummyjson.com/products')
+      .pipe(map((res) => res.products));
   }
 }

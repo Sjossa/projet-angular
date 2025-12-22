@@ -1,0 +1,73 @@
+:root {
+  --primary: #3f51b5;
+  --bg: #f5f6fa;
+  --border: #e0e0e0;
+  --text: #2c2c2c;
+}
+
+mat-tab-group {
+  background: rgb(167, 165, 165);
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  color: black;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+}
+thead {
+  background: var(--primary);
+}
+
+th {
+  padding: 12px 14px;
+  text-align: left;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+
+tbody tr {
+  transition: background 0.2s ease;
+}
+
+tbody tr:hover {
+  background: #f0f2ff;
+}
+td[routerLink] {
+  cursor: pointer;
+  color: var(--primary);
+  font-weight: 500;
+}
+
+td[routerLink]:hover {
+  text-decoration: underline;
+}
+td span.tag {
+  display: inline-block;
+  background: #e8eaf6;
+  color: var(--primary);
+  padding: 4px 8px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  margin-right: 4px;
+}
+@media (max-width: 900px) {
+  table {
+    font-size: 0.8rem;
+  }
+
+  th, td {
+    padding: 8px;
+  }
+}

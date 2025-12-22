@@ -1,4 +1,3 @@
-
 import { Component, inject, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -25,6 +24,12 @@ export class LoginComponent implements OnInit {
     this.loginForm = this.fb.group({
       username: ['', Validators.required]
     });
+
+    const userId = this.auth.getUserId();
+    if(userId){
+        this.router.navigate(['/homes']);
+        return
+    }
   }
 
   onSubmit(): void {

@@ -1,0 +1,97 @@
+<mat-tab-group>
+<mat-tab label="Utilisateurs">
+  <table class="user-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Prénom</th>
+        <th>Nom</th>
+        <th>Âge</th>
+        <th>Genre</th>
+        <th>Email</th>
+        <th>Téléphone</th>
+        <th>Username</th>
+        <th>Rôle</th>
+        <th>Autre</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (user of users; track user.id) {
+        <tr>
+          <td>{{ user.id }}</td>
+          <td>{{ user.firstName }}</td>
+          <td>{{ user.lastName }}</td>
+          <td>{{ user.age }}</td>
+          <td>{{ user.gender }}</td>
+          <td>{{ user.email }}</td>
+          <td>{{ user.phone }}</td>
+          <td>{{ user.username }}</td>
+          <td>{{ user.role }}</td>
+          <td [routerLink]="['/info', user.id]">ddd</td>
+
+
+        </tr>
+      }
+    </tbody>
+  </table>
+</mat-tab>
+
+
+<mat-tab label="Liste post">
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Title</th>
+        <th>Body</th>
+        <th>Tags</th>
+        <th>Reactions</th>
+        <th>Views</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (post of posts; track post.id) {
+        <tr>
+          <td>{{ post.id }}</td>
+          <td>{{ post.title }}</td>
+          <td>{{ post.body }}</td>
+          <td>{{ post.tags }}</td>
+          <td>{{ post.reactions }}</td>
+          <td>{{ post.views }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</mat-tab>
+
+<mat-tab label="Produits en vente">
+  <table>
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Description</th>
+        <th>Category</th>
+        <th>Price</th>
+        <th>Stock</th>
+        <th>Tag</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (product of products; track product.id) {
+        <tr>
+          <td>{{ product.title }}</td>
+          <td>{{ product.description }}</td>
+          <td>{{ product.category }}</td>
+          <td>{{ product.price }}</td>
+          <td>{{ product.stock }}</td>
+          <td>{{ product.tags }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</mat-tab>
+
+</mat-tab-group>
